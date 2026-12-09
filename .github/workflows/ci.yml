@@ -1,0 +1,22 @@
+name: AmbientOS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build && npm run typecheck && npm run lint && npm test
+      - run: node scripts/init.mjs && npm run migrate
+      - run: |
+          npm start > /tmp/ambient.log 2>&1 &
+          curl --retry 20 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8787/api/v1/health
+          npm run e2e
+      - run: npx wrangler deploy --dry-run --config apps/cloud/wrangler.jsonc
