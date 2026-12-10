@@ -1,0 +1,5 @@
+{
+  "name": "@ambient/core",
+  "private": true,
+  "type": "module"
+}
