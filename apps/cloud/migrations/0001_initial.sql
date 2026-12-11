@@ -1,0 +1,10 @@
+CREATE TABLE sessions (hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
+CREATE TABLE limits (bucket TEXT PRIMARY KEY, hits INTEGER DEFAULT 1, expires INTEGER NOT NULL);
+CREATE TABLE pairs (hash TEXT PRIMARY KEY, code TEXT UNIQUE, expires INTEGER NOT NULL);
+CREATE TABLE devices (id TEXT PRIMARY KEY, name TEXT NOT NULL, hash TEXT UNIQUE, config TEXT DEFAULT '{}', report TEXT DEFAULT '{}', seen INTEGER DEFAULT 0, version INTEGER DEFAULT 1);
+CREATE TABLE commands (id INTEGER PRIMARY KEY AUTOINCREMENT, device TEXT REFERENCES devices(id) ON DELETE CASCADE, action TEXT, expires INTEGER);
+CREATE INDEX pending ON commands(device,id);
+CREATE TABLE sources (id TEXT PRIMARY KEY, name TEXT, kind TEXT, options TEXT, synced INTEGER DEFAULT 0, due INTEGER DEFAULT 0, error TEXT);
+CREATE TABLE photos (id TEXT PRIMARY KEY, source TEXT REFERENCES sources(id) ON DELETE CASCADE, data TEXT, remote TEXT, thumb BLOB, content BLOB);
+CREATE INDEX library ON photos(source,id);
+CREATE TABLE collections (id TEXT PRIMARY KEY, name TEXT, kind TEXT, data TEXT);

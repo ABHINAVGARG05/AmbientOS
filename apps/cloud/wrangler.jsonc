@@ -1,0 +1,19 @@
+{
+  "name": "ambientos",
+  "keep_vars": true,
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "main": "src/index.ts",
+  "compatibility_date": "2026-02-01",
+  "assets": {
+    "directory": "../studio/dist",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ambientos",
+      "database_id": "e914f12c-2c0d-408e-9e40-cf85c7b48e3a",
+      "migrations_dir": "migrations",
+    },
+  ],
+}
