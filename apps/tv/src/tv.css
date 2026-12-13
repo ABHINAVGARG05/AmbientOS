@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+#display {
+  height: 100vh;
+}
+#empty:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #b1bfb9;
+  font-size: 1.6vw;
+}
+#display[data-theme="Night Clock"] + #empty,
+body:has(#overlay:not([hidden])) #empty {
+  visibility: hidden;
+}
+/* Keep overlays and clocks out of the first frame until the photo decodes. */
+#display:not([data-photo]):not([data-theme="Night Clock"]) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #display[data-photo]:not(.suspended):not([data-theme="Night Clock"]) {
+    animation: ambient-entry 650ms ease-out;
+  }
+}
+@keyframes ambient-entry {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+section {
+  position: absolute;
+  bottom: 10%;
+  left: 10%;
+  background: #101214cc;
+  padding: 3vw;
+  border-radius: 2vw;
+}
+b {
+  font-size: 4vw;
+}
+section:not([hidden]) {
+  display: flex;
+  gap: 3vw;
+  align-items: center;
+  left: 6%;
+  bottom: 8%;
+  max-width: 82%;
+  background: #0b161de0;
+  backdrop-filter: blur(20px);
+  font-size: 1.45vw;
+}
+section canvas {
+  width: 16vw;
+  height: 16vw;
+  border-radius: 1vw;
+}
+section h1 {
+  font-size: 2.5vw;
+  letter-spacing: -0.06em;
+  margin: 0.4em 0;
+}
+section b {
+  letter-spacing: 0.12em;
+  color: #c1f1d5;
+}
+section p {
+  max-width: 46vw;
+  overflow-wrap: anywhere;
+}
+section small {
+  color: #c5d4dc;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1vw;
+  max-width: 76vw;
+}
+section pre {
+  font-size: 1.15vw;
+  white-space: pre-wrap;
+  max-width: 66vw;
+}
+section button,
+section input {
+  border: none;
+  padding: 1vw 1.5vw;
+  border-radius: 0.9vw;
+  font: inherit;
+  background: #ffffff22;
+  color: white;
+}
+section input {
+  min-width: 36vw;
+}
+section :focus {
+  background: #c1f1d5;
+  color: #15201b;
+  outline: 4px solid white;
+}
+@media (max-width: 800px) {
+  section:not([hidden]) {
+    font-size: 2vw;
+  }
+}
+@font-face {
+  font-family: Inter;
+  src: url(./inter.woff2);
+  font-weight: 100 900;
+}
