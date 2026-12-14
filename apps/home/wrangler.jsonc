@@ -1,0 +1,14 @@
+{
+  "name": "ambientos-home-300",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-02-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "triggers": { "crons": [] },
+  "vars": { "MODE": "observe" },
+  "durable_objects": {
+    "bindings": [{ "name": "TIMER", "class_name": "HomeTimer" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HomeTimer"] }],
+}
