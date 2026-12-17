@@ -1,0 +1,23 @@
+# Troubleshooting
+
+| Symptom | Checks |
+|---|---|
+| Cannot sign in locally | Use http://127.0.0.1:8787 and only the value after ADMIN_KEY= in apps/cloud/.dev.vars. A fresh npm run dev creates it. Restart Wrangler after edits. Allow cookies. Wait one minute after a 429. |
+| Missing /tv/ or sw.js after rebuilding | Finish npm run build then restart npm start. Check port 8787 and /api/v1/health. If needed unregister an older service worker in the browser. Clearing site data also resets simulator pairing. |
+| Blank Studio or failed session | Run npm run migrate locally, verify correct remote DB binding and both migrations in production. Check Worker logs for service errors and usage. |
+| QR opens the phone's localhost | Local development is single-computer. Use two browser tabs or manually enter the code. Pair a phone through the deployed HTTPS URL. |
+| Code expires or TV reports offline | Look for a fresh code. Open the app, check system clock, network, HTTPS trust, platform Origin and Down → Diagnostics. Allow up to a poll plus Studio refresh. Sudden power loss can leave stale presence for about 100 seconds. |
+| Images missing | Check album, dimensions, file size and Drive permissions. Select **Themes → Photos & motion → Orientation → All** to include portraits. Drive HEIF and HEIC require a Google preview. Use **Photos → Sources → Test & sync** after Google finishes processing uploads. Empty albums use Landscapes. |
+| Shuffle repeats | Update the TV and simulator to 1.0.3 or later. Check the selected album and orientation, then the rotation counts in the device diagnostics. A failed download is retried after other available photos. Previous deliberately revisits a slide. Studio shows a periodic sample of playback, so it may miss several slides between reports. |
+| Backend unavailable | Cached media can continue. Keep the app open for retry. Verify account quotas before retrying large syncs. |
+| Photo stays on screen past the duration | Check Studio Home for **PAUSED**. Tap Play there or use **Down → Resume** on the TV. OK toggles pause when the menu is closed. Changing duration or skipping one photo leaves pause in effect. Check for at least two photos after album and orientation filters. Night Clock and the maximum session limit can also stop rotation. Studio updates the current photo roughly once per minute, so verify shorter durations on the TV itself. |
+| Unexpectedly dark | Choose Depth Clock, Pure Photo, Corner Date or Quiet Dial to bypass dimming and blur. In other themes check Photos & motion → Photo dimming (%), time zone, night schedule, rest limit, TV eco settings and the built-in saver. Art Gallery already bypasses dimming. Clock contrast only shades the text in 1.0.1. |
+| Photo name still on screen | Check that the TV has the signed 1.0.1 widget. Reload Studio after updating the Worker. Older presets may contain a caption flag. The 1.0.1 renderer ignores it. Photo library names remain available for editing. |
+| PowerShell cannot find sdb | Run `.\scripts\tizen.ps1 doctor` from the project root. The helper detects the VS Code Baseline SDK without changing PATH. If both paths appear, use `.\scripts\tizen.ps1 connect -Address $env:TV_IP`. See [SDK setup](TIZEN_SETUP.md) for custom paths. |
+| SDB starts but the device list is empty | Check the TV's current IP in Network Status after reboot. Use it for TV_IP. Enter the PC's LAN IPv4 in Developer Mode on the TV. Keep both devices on the same network with local connections allowed. After a failed connection, `Get-NetNeighbor -IPAddress $env:TV_IP` showing Unreachable on the local network means Windows could not reach that address. Recheck the IP and guest network isolation before troubleshooting signing. |
+| Tizen installation fails | Confirm TV extension, Samsung profile, DUID, public distributor certificate, app ID, version and developer host IP. Use the signed output, never the unsigned ZIP. See [installation](TIZEN_SETUP.md). |
+| No automatic idle launch | Expected. Use Apps. See [activation](AUTOMATIC_ACTIVATION.md). |
+| Screen saver interrupts the slideshow | Enable **Themes → Schedule & power → Suppress screensaver during playback** and apply. Confirm the TV is playing photos and the latest diagnostics show saverStatus.state as suppressed. Version 1.0.5 renews successful requests every four minutes, backs off 30 seconds on failure, and restores protection during pause, Night Clock, suspension, exit or a stalled slide. A TV sleep timer or automatic power-off setting can still turn the set off. |
+
+Keep detailed logs and exported diagnostics private. The TV may suspend without time to send a final report.
+
