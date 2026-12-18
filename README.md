@@ -90,3 +90,7 @@ npm run build
 The browser tests require the local server, Chrome and a disposable database. Do not point them at a personal deployment. If assets are missing, rebuild and restart Wrangler. For pairing failures verify the origin, code expiration and system clock. See [troubleshooting](docs/TROUBLESHOOTING.md).
 
 Software is [MIT licensed](LICENSE). See [photo, font and icon sources](docs/ASSETS.md) for separate terms.
+
+## Contributors
+
+- [Abhinav Garg](https://github.com/ABHINAVGARG05)
